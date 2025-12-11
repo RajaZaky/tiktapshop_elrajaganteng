@@ -1,0 +1,103 @@
+/* ===== NAVBAR ===== */
+:root{
+  /* White-dominant background + neon accents (blue + red-orange) */
+  --bg-1: #ffffff;
+  --bg-2: #f4f8ff;
+  --accent: #00b8ff; /* neon blue */
+  --accent-2: #ff6a3d; /* red-orange */
+  --glass: rgba(255,255,255,0.7);
+  --card: rgba(250,251,255,0.8);
+  --muted: #556174;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg,var(--bg-1),var(--bg-2));
+  color: #0b2436;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  --mx:50%; --my:50%;
+}
+
+/* decorative neon orbs (inserted by JS) */
+.neon-lights{position:fixed;inset:0;pointer-events:none;z-index:0}
+.neon-lights .orb{position:absolute;border-radius:50%;filter:blur(36px);opacity:0.9;mix-blend-mode:screen}
+
+/* ===== NAVBAR ===== */
+nav.main-nav{
+  position:relative;
+  z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(250,251,255,0.75));
+  border-radius:12px;border:1px solid rgba(6,22,40,0.06);box-shadow:0 8px 30px rgba(15,30,45,0.06), 0 6px 0 rgba(255,255,255,0.6) inset;
+}
+nav.main-nav img{width:56px;border-radius:0;box-shadow:0 8px 24px rgba(2,20,40,0.06)}
+nav.main-nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
+nav.main-nav a{color:var(--muted);text-decoration:none;font-weight:700;position:relative;padding:8px 12px;border-radius:8px}
+nav.main-nav a:hover{color:var(--accent);text-shadow:0 0 8px rgba(0,184,255,0.12)}
+nav.main-nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));opacity:0;transition:all .22s;border-radius:4px}
+nav.main-nav a:hover::after{opacity:1;transform:translateY(-2px)}
+
+/* page container for content stacking */
+.page{position:relative;z-index:5;max-width:1100px;margin:30px auto;padding:20px}
+
+/* Panel: 3D boxed card with neon glow underneath */
+.panel{position:relative;border-radius:16px;background:linear-gradient(180deg,#ffffff,#fbfdff);padding:18px;border:1px solid rgba(6,22,40,0.04);box-shadow:0 18px 40px rgba(2,20,40,0.06), 0 4px 0 rgba(255,255,255,0.6) inset;overflow:visible}
+.panel::after{content:"";position:absolute;left:6%;right:6%;bottom:-18px;height:18px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));filter:blur(18px);opacity:0.65;z-index:-1}
+
+/* apply panel look to jumbotron and forms */
+.jumbotron{height:360px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:22px;padding:28px;margin:10px 0;transform-style:preserve-3d;transition:transform .12s ease-out}
+.jumbotron.panel{padding:36px}
+form{width:100%;max-width:700px;margin:30px auto;padding:26px;border-radius:14px;background:linear-gradient(180deg,#ffffff,#fbfdff);border:1px solid rgba(6,22,40,0.04);box-shadow:0 14px 36px rgba(2,20,40,0.06)}
+
+/* ===== JUMBOTRON / HERO ===== */
+.jumbotron{
+  height:360px;display:flex;align-items:center;justify-content:center;text-align:center;
+  border-radius:22px;padding:24px;margin:10px 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 12px 40px rgba(7,8,15,0.7), 0 0 48px rgba(138,43,226,0.06), 0 2px 0 rgba(255,255,255,0.02) inset;
+  transform-style:preserve-3d;transition:transform .12s ease-out;
+}
+.jumbotron h1{font-size:34px;margin:0;padding:0;letter-spacing:0.6px}
+.jumbotron p{color:var(--muted);margin-top:8px}
+
+/* 3D glow accent line */
+.jumbotron::after{content:"";position:absolute;left:10%;right:10%;bottom:-18px;height:18px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));filter:blur(18px);opacity:0.6;z-index:-1}
+
+/* ===== FORM (styled as neon glass card) ===== */
+form{width:100%;max-width:700px;margin:30px auto;padding:26px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+form label{display:block;margin-top:12px;color:var(--muted);font-size:14px}
+form input, form select, form textarea{width:100%;margin:8px 0;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);color:#dfeeff}
+form textarea{min-height:100px}
+button{display:inline-block;padding:12px 20px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#05101a;border:none;border-radius:10px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(138,43,226,0.18), 0 0 30px rgba(122,252,255,0.08)}
+
+/* nice pill toggles for lists */
+.pill-list{display:flex;flex-direction:column;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:12px 18px;border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.03);box-shadow:0 8px 20px rgba(0,0,0,0.6)}
+.pill .dot{width:18px;height:18px;border-radius:50%;background:#0b0c0f;box-shadow:0 4px 12px rgba(0,0,0,0.6), 0 0 12px rgba(122,252,255,0.06) inset}
+
+/* ===== FOOTER ===== */
+footer{margin-top:40px;padding:28px;text-align:center;color:var(--muted);border-top:1px solid rgba(6,22,40,0.04)}
+
+/* responsive */
+@media (max-width:800px){
+  .jumbotron{height:260px;padding:18px}
+  nav{padding:12px 18px}
+  .page{padding:12px}
+}
+
+/* accessibility focus */
+a:focus{outline:2px dashed rgba(122,252,255,0.18);outline-offset:4px}
+
+/* === Layanan page overrides (make text readable on blue areas) === */
+.page.layanan-page, .page.layanan-page *{
+  color: #000 !important;
+}
+.page.layanan-page form input, .page.layanan-page form select, .page.layanan-page form textarea{
+  color: #000 !important;
+}
+.page.layanan-page .jumbotron, .page.layanan-page .panel{background:linear-gradient(180deg,#ffffff,#fbfdff)}
+.page.layanan-page a{color:var(--accent) !important}

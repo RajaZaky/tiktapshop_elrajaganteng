@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Layanan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="main-nav" role="navigation">
+      <img src="img/logo.png" alt="logo">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="layanan.html">Layanan</a></li>
+        <li><a href="koleksi.html">Koleksi</a></li>
+      </ul>
+    </nav>
+
+<div class="neon-lights" id="neonLights"></div>
+
+  <div class="page layanan-page">
+    <h2 style="text-align:center;margin-top:30px;">Pendaftaran Anggota</h2>
+
+    <form id="formPendaftaran">
+  <label>Nama Lengkap</label>
+  <input type="text" id="nama" required>
+
+  <label>Program Kursus</label>
+  <select id="program">
+    <option>Desain Grafis</option>
+    <option>Web Programming</option>
+    <option>Data Analysis</option>
+  </select>
+
+  <label>NIK / Nomor Induk Siswa</label>
+  <input type="number" id="nik" required>
+
+  <label>Alamat</label>
+  <textarea id="alamat" required></textarea>
+
+  <label>Nomor WhatsApp</label>
+  <input type="text" id="wa" required>
+
+  <label>Pilih Kelas</label>
+  <select id="kelas">
+    <option>Kelas Dasar Web</option>
+    <option>Kelas Python Pemula</option>
+    <option>Kelas Excel untuk Data</option>
+  </select>
+
+  <button type="submit">Daftar Sekarang</button>
+  </form>
+
+  <footer>
+  <p>Alamat: Jl. Pendidikan No.22, Yogyakarta</p>
+  <p>Contact: 0812-3456-7890</p>
+  <p>Sosial Media: @tiktaktop_course</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
